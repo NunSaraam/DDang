@@ -9,7 +9,8 @@ namespace Animal
     public class AnimalData : ScriptableObject
     {
         public string displayName;
-        [TextArea] public string description;
+        [TextArea] public string description;                   // 인게임 경고 패널용 짧은 설명
+        [TextArea(4, 10)] public string codexDescription;       // 룰 북 도감 상세 설명 (비우면 description)
         public Sprite icon;                                     // 경고 UI에 표시
         public AnimalType category;
         public AnimalBase prefab;

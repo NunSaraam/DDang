@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using Animal;
 using Rules;
+using Stats;
+using Store;
 using UnityEngine;
 using UnityEngine.Serialization;
 
@@ -17,6 +19,12 @@ namespace UI
         [SerializeField] private QuestPanelView questPanel;
         [SerializeField] private AnimalWarningView animalWarning;
 
+        [Header("증강 아이콘 줄")]
+        [SerializeField] private AugmentStripView[] augmentStrips;          // 1P, 2P
+        [SerializeField] private StoreSettings storeSettings;              // 등급 색
+        [SerializeField] private Sprite debuffIcon;
+        [SerializeField] private Color debuffColor = new(0.85f, 0.3f, 0.3f);
+
         private readonly List<IDisposable> presenters = new();
 
         private void Awake()
@@ -28,6 +36,10 @@ namespace UI
                 if (roundStatus != null) presenters.Add(new RoundStatusPresenter(round, roundStatus));
                 if (tileShare != null) presenters.Add(new TileShareGaugePresenter(round, tileShare));
             }
+
+            if (augmentStrips != null && augmentStrips.Length > 0 && PlayerDataManager.Instance != null && storeSettings != null)
+                presenters.Add(new AugmentStripPresenter(PlayerDataManager.Instance, round, storeSettings,
+                                                         augmentStrips, debuffIcon, debuffColor));
 
             if (questPanel != null && QuestManager.Instance != null)
                 presenters.Add(new QuestPresenter(QuestManager.Instance, questPanel));

@@ -5,12 +5,13 @@ using UnityEngine.UI;
 
 namespace UI
 {
-    // 난입 동물 경고 (보여 주기만): 아이콘과 이름을 페이드로 띄웠다가 showTime 뒤 닫힘
+    // 난입 동물 경고 (보여 주기만): 아이콘·이름·설명을 페이드로 띄웠다가 showTime 뒤 닫힘
     public class AnimalWarningView : MonoBehaviour
     {
         [SerializeField] private GameObject panel;
         [SerializeField] private Image icon;
         [SerializeField] private TextMeshProUGUI nameText;
+        [SerializeField] private TextMeshProUGUI descriptionText;   // AnimalData.description 한 줄 (비우면 생략)
         [SerializeField] private float showTime = 3f;
         [SerializeField] private float fadeTime = 0.2f;
 
@@ -23,11 +24,16 @@ namespace UI
             panel.SetActive(false);
         }
 
-        public void Show(Sprite sprite, string text)
+        public void Show(Sprite sprite, string text, string description = null)
         {
             icon.gameObject.SetActive(sprite != null);              // 아이콘이 없는 동물은 흰 네모 대신 숨김
             icon.sprite = sprite;
             nameText.text = text;
+            if (descriptionText != null)
+            {
+                descriptionText.gameObject.SetActive(!string.IsNullOrEmpty(description));
+                descriptionText.text = description;
+            }
 
             group.DOKill();
             panel.transform.DOKill(true);

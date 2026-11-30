@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Animal.AnimalData
   displayName: "\uB2ED"
   description: "\uB2ED\uC744 \uB54C\uB824\uBCF4\uACE0 \uC2F6\uC740\uB370..?"
+  codexDescription: "바닥을 종종거리며 돌아다녀요.\n닭을 때리면 반대쪽으로 3~5칸 날아가 내려앉고, 내려앉은 칸과 상하좌우 4칸을 때린 토끼의 색으로 칠해 줘요.\n날아가는 동안에는 다시 때릴 수 없어요.\n\n<b>팁</b>  상대 땅 쪽으로 날려 보내면 한 번에 5칸!"
   icon: {fileID: 21300000, guid: 8a3ecb08c9e163c498c0de3317e3fcfe, type: 3}
   category: 0
   prefab: {fileID: 2164023906696360694, guid: eb2ef621145ff00498b41f7637d47748, type: 3}

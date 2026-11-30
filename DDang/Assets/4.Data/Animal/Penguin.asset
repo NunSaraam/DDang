@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: Penguin
   m_EditorClassIdentifier: Assembly-CSharp::Animal.AnimalData
   displayName: "\uD3AD\uADC4"
-  description: "\uD0C0\uC77C\uC744 \uC5BC\uB824\uC11C \uC0C9\uC744 \uACE0\uC815\uD574\uC694!"
+  description: "\uC5BC\uC5B4\uC11C \uC0C9\uC774 \uC548 \uCE60\uD574\uC9C0\uC796\uC544!"
+  codexDescription: "점프하며 얼음 조각을 쏘아 바닥 10~15칸을 얼려요. 5초 뒤에 한 번 더!\n얼어 있는 칸은 지금 색 그대로 고정돼서 아무도 덮어 칠할 수 없어요.\n얼음은 3~8초 뒤에 깜빡이다가 녹아요.\n\n<b>팁</b>  내 색 칸이 얼면 이득! 상대 색이 얼었다면 녹는 순간을 노리세요."
   icon: {fileID: 21300000, guid: 9747aa640308cac479db851a6611508a, type: 3}
   category: 0
   prefab: {fileID: 7785375316532452109, guid: 0099c21e70871304fadbdb47fe323796, type: 3}
