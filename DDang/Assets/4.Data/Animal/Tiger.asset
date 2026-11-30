@@ -14,7 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Animal.AnimalData
   displayName: "\uD638\uB791\uC774"
   description: "\uD638\uB791\uC774\uB294 1\uB4F1\uC744 \uC88B\uC544\uD574\uC694!"
-  codexDescription: "점수가 높은 토끼를 그 토끼보다 살짝 빠르게 쫓아가요. 장애물이 있으면 돌아서 와요.\n잡히면 1.5초 기절! 잡은 뒤에는 맵 가운데로 순간이동해 잠깐 쉬었다가 다시 1등을 쫓아요.\n\n<b>팁</b>  앞서고 있다면 장애물을 끼고 도망치세요. 지고 있다면 역전의 기회!"
+  codexDescription: "\uC810\uC218\uAC00 \uB192\uC740 \uD1A0\uB07C\uB97C \uADF8 \uD1A0\uB07C\uBCF4\uB2E4
+    \uC0B4\uC9DD \uBE60\uB974\uAC8C \uCAD3\uC544\uAC00\uC694. \uC7A5\uC560\uBB3C\uC774
+    \uC788\uC73C\uBA74 \uB3CC\uC544\uC11C \uC640\uC694.\n\uC7A1\uD788\uBA74 1.5\uCD08
+    \uAE30\uC808! \uC7A1\uC740 \uB4A4\uC5D0\uB294 \uB9F5 \uAC00\uC6B4\uB370\uB85C
+    \uC21C\uAC04\uC774\uB3D9\uD574 \uC7A0\uAE50 \uC26C\uC5C8\uB2E4\uAC00 \uB2E4\uC2DC
+    1\uB4F1\uC744 \uCAD3\uC544\uC694.\n\n<b>\uD301</b>  \uC55E\uC11C\uACE0 \uC788\uB2E4\uBA74
+    \uC7A5\uC560\uBB3C\uC744 \uB07C\uACE0 \uB3C4\uB9DD\uCE58\uC138\uC694. \uC9C0\uACE0
+    \uC788\uB2E4\uBA74 \uC5ED\uC804\uC758 \uAE30\uD68C!"
   icon: {fileID: 21300000, guid: 4a6358b346e7a054eaa4e5f27712ca52, type: 3}
   category: 2
   prefab: {fileID: 2133403251771350723, guid: fb94a2050f43aac41a748b30c3fd893e, type: 3}

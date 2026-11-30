@@ -14,7 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Animal.AnimalData
   displayName: "\uB450\uB354\uC9C0"
   description: "\uB54C\uB9AC\uBA74 \uC3D9! \uC5B4\uB514\uC11C \uB098\uC62C\uAE4C?"
-  icon: {fileID: 0}
+  codexDescription: "\uAD6C\uBA4D\uC5D0\uC11C \uACE0\uAC1C\uB9CC \uB0B4\uBC00\uACE0
+    \uB450\uB9AC\uBC88\uAC70\uB824\uC694.\n\uB450\uB354\uC9C0\uB97C \uB54C\uB9AC\uBA74
+    \uC3D9 \uC228\uC5C8\uB2E4\uAC00, 3\uCE78 \uC774\uC0C1 \uB5A8\uC5B4\uC9C4 \uACF3\uC5D0
+    \uD759\uB354\uBBF8\uAC00 \uBD80\uD480\uC5B4 \uC624\uB974\uACE0, \uADF8 \uC790\uB9AC\uC5D0\uC11C
+    \uBFC5 \uD280\uC5B4\uB098\uC624\uBA70 \uC8FC\uBCC0 3\xD73\uCE78\uC744 \uB54C\uB9B0
+    \uD1A0\uB07C\uC758 \uC0C9\uC73C\uB85C \uCE60\uD574 \uC918\uC694!\n\n\uD301 \uD759\uB354\uBBF8\uAC00
+    \uBCF4\uC774\uBA74 \uBA3C\uC800 \uB2EC\uB824\uAC00\uC138\uC694. \uB610 \uB54C\uB9AC\uBA74
+    \uD55C \uBC88\uC5D0 9\uCE78!"
+  icon: {fileID: 21300000, guid: f71b94520ffe22e48ad67c4083887e3d, type: 3}
   category: 0
   prefab: {fileID: 4433535586779971296, guid: 125b54dcba1ae5c4598d6d954ddf6d61, type: 3}
   duration: 20

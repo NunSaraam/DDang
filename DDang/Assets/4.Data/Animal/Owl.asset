@@ -14,7 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Animal.AnimalData
   displayName: "\uBD80\uC5C9\uC774"
   description: "\uBD80\uC5C9! \uBD88\uC774 \uAEBC\uC84C\uC5B4\uC694..."
-  codexDescription: "맵 끝에 날아와 앉아 \"부엉!\" 하면 화면이 깜깜해져요. 내 토끼 주변만 조금 보여요.\n떠나기 직전에 어둠이 걷혀요.\n\n<b>팁</b>  어둠 속에서는 내 주변부터 꼼꼼히 칠하세요."
+  codexDescription: "\uB9F5 \uB05D\uC5D0 \uB0A0\uC544\uC640 \uC549\uC544 \"\uBD80\uC5C9!\"
+    \uD558\uBA74 \uD654\uBA74\uC774 \uAE5C\uAE5C\uD574\uC838\uC694. \uB0B4 \uD1A0\uB07C
+    \uC8FC\uBCC0\uB9CC \uC870\uAE08 \uBCF4\uC5EC\uC694.\n\uB5A0\uB098\uAE30 \uC9C1\uC804\uC5D0
+    \uC5B4\uB460\uC774 \uAC77\uD600\uC694.\n\n<b>\uD301</b>  \uC5B4\uB460 \uC18D\uC5D0\uC11C\uB294
+    \uB0B4 \uC8FC\uBCC0\uBD80\uD130 \uAF3C\uAF3C\uD788 \uCE60\uD558\uC138\uC694."
   icon: {fileID: 21300000, guid: bf958514a2d909148bd53129f6f78aa0, type: 3}
   category: 3
   prefab: {fileID: 3845114276723163017, guid: bdd7ae3ba7952d042a04f9b0678662be, type: 3}

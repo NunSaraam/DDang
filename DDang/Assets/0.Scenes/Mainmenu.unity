@@ -7368,6 +7368,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 7eed896ffe90eef4aa6e4f59339f9f84, type: 2}
   - {fileID: 11400000, guid: 632430f3037b6304086b52c7106da2fc, type: 2}
   - {fileID: 11400000, guid: 0a2c6d072dd5a4f46b686ccef5a8e144, type: 2}
+  - {fileID: 11400000, guid: c2c38c3171f00dd469097330e7eb14f4, type: 2}
 --- !u!1 &1895233046
 GameObject:
   m_ObjectHideFlags: 0
@@ -7614,8 +7615,7 @@ PrefabInstance:
         type: 3}
       propertyPath: forceAnimal
       value: 
-      objectReference: {fileID: 11400000, guid: c2c38c3171f00dd469097330e7eb14f4,
-        type: 2}
+      objectReference: {fileID: 0}
     - target: {fileID: 4709924561140956346, guid: 3727b1c499392bd4a9079586122d60cf,
         type: 3}
       propertyPath: m_LocalPosition.x

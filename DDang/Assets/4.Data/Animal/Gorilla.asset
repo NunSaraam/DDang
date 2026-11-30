@@ -14,7 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Boss.BossData
   displayName: "\uACE0\uB9B4\uB77C"
   description: "\uC0C9\uC774 \uC11E\uC785\uB2C8\uB2E4!"
-  codexDescription: "가슴을 쿵쿵 4번 치며 예고한 뒤 점프! 착지하면 맵 전체 칸의 주인이 마구 섞여요.\n5초마다 3번 섞어요. 장애물과 얼어 있는 칸은 섞이지 않아요.\n\n<b>팁</b>  가슴 치는 소리가 들리면 섞인 뒤 다시 칠할 준비를 하세요."
+  codexDescription: "\uAC00\uC2B4\uC744 \uCFF5\uCFF5 4\uBC88 \uCE58\uBA70 \uC608\uACE0\uD55C
+    \uB4A4 \uC810\uD504! \uCC29\uC9C0\uD558\uBA74 \uB9F5 \uC804\uCCB4 \uCE78\uC758
+    \uC8FC\uC778\uC774 \uB9C8\uAD6C \uC11E\uC5EC\uC694.\n5\uCD08\uB9C8\uB2E4 3\uBC88
+    \uC11E\uC5B4\uC694. \uC7A5\uC560\uBB3C\uACFC \uC5BC\uC5B4 \uC788\uB294 \uCE78\uC740
+    \uC11E\uC774\uC9C0 \uC54A\uC544\uC694.\n\n<b>\uD301</b>  \uAC00\uC2B4 \uCE58\uB294
+    \uC18C\uB9AC\uAC00 \uB4E4\uB9AC\uBA74 \uC11E\uC778 \uB4A4 \uB2E4\uC2DC \uCE60\uD560
+    \uC900\uBE44\uB97C \uD558\uC138\uC694."
   icon: {fileID: 21300000, guid: 1df1ace6b441206428fbacfac069b0d6, type: 3}
   category: 0
   prefab: {fileID: 9000905258712044757, guid: c635e60dce854f94f87947bd42b43ee1, type: 3}

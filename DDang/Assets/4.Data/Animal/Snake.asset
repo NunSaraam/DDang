@@ -14,7 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Boss.BossData
   displayName: "\uBC40"
   description: "\uAE38 \uB9C9\uC9C0\uB9C8!!"
-  codexDescription: "바닥을 따라 기어다니고, 지나간 칸은 벽이 돼요. 벽은 뱀이 떠날 때까지 남아요.\n토끼 바로 옆에는 벽을 세우지 않아요.\n\n<b>팁</b>  뱀 뒤를 따라가면 길이 막혀요. 앞질러 돌아가세요."
+  codexDescription: "\uBC14\uB2E5\uC744 \uB530\uB77C \uAE30\uC5B4\uB2E4\uB2C8\uACE0,
+    \uC9C0\uB098\uAC04 \uCE78\uC740 \uBCBD\uC774 \uB3FC\uC694. \uBCBD\uC740 \uBC40\uC774
+    \uB5A0\uB0A0 \uB54C\uAE4C\uC9C0 \uB0A8\uC544\uC694.\n\uD1A0\uB07C \uBC14\uB85C
+    \uC606\uC5D0\uB294 \uBCBD\uC744 \uC138\uC6B0\uC9C0 \uC54A\uC544\uC694.\n\n<b>\uD301</b> 
+    \uBC40 \uB4A4\uB97C \uB530\uB77C\uAC00\uBA74 \uAE38\uC774 \uB9C9\uD600\uC694.
+    \uC55E\uC9C8\uB7EC \uB3CC\uC544\uAC00\uC138\uC694."
   icon: {fileID: 21300000, guid: 67619606872d0b04383efe6cc3ab0d6c, type: 3}
   category: 1
   prefab: {fileID: 9113740119696281779, guid: e0982ce4195bce945843d1877922302c, type: 3}

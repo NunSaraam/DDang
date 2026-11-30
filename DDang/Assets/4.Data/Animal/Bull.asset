@@ -14,7 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Animal.AnimalData
   displayName: "\uD669\uC18C"
   description: "\uACBD\uACE0\uC120\uC774 \uBCF4\uC774\uBA74 \uD53C\uD558\uC138\uC694! "
-  codexDescription: "맵을 어슬렁거리다가 일직선 위에 토끼가 보이면 1초 동안 빨간 경고선을 띄운 뒤 벽이나 맵 끝까지 돌진해요.\n돌진에 부딪힌 토끼는 1초 기절! 황소를 때리면 때린 방향으로 금방 돌진해요.\n돌진을 3번 하면 떠나요.\n\n<b>팁</b>  경고선이 보이면 옆 줄로 피하세요. 상대 쪽으로 때려 보내 볼까요?"
+  codexDescription: "\uB9F5\uC744 \uC5B4\uC2AC\uB801\uAC70\uB9AC\uB2E4\uAC00 \uC77C\uC9C1\uC120
+    \uC704\uC5D0 \uD1A0\uB07C\uAC00 \uBCF4\uC774\uBA74 1\uCD08 \uB3D9\uC548 \uBE68\uAC04
+    \uACBD\uACE0\uC120\uC744 \uB744\uC6B4 \uB4A4 \uBCBD\uC774\uB098 \uB9F5 \uB05D\uAE4C\uC9C0
+    \uB3CC\uC9C4\uD574\uC694.\n\uB3CC\uC9C4\uC5D0 \uBD80\uB52A\uD78C \uD1A0\uB07C\uB294
+    1\uCD08 \uAE30\uC808! \uD669\uC18C\uB97C \uB54C\uB9AC\uBA74 \uB54C\uB9B0 \uBC29\uD5A5\uC73C\uB85C
+    \uAE08\uBC29 \uB3CC\uC9C4\uD574\uC694.\n\uB3CC\uC9C4\uC744 3\uBC88 \uD558\uBA74
+    \uB5A0\uB098\uC694.\n\n<b>\uD301</b>  \uACBD\uACE0\uC120\uC774 \uBCF4\uC774\uBA74
+    \uC606 \uC904\uB85C \uD53C\uD558\uC138\uC694. \uC0C1\uB300 \uCABD\uC73C\uB85C
+    \uB54C\uB824 \uBCF4\uB0B4 \uBCFC\uAE4C\uC694?"
   icon: {fileID: 21300000, guid: 8c8ab3b8f0869ec4a93612b6382452d9, type: 3}
   category: 2
   prefab: {fileID: 25543145411029902, guid: 75d183f7a12e37e4185a9cbdd5304c47, type: 3}

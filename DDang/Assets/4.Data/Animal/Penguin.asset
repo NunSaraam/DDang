@@ -14,7 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Animal.AnimalData
   displayName: "\uD3AD\uADC4"
   description: "\uC5BC\uC5B4\uC11C \uC0C9\uC774 \uC548 \uCE60\uD574\uC9C0\uC796\uC544!"
-  codexDescription: "점프하며 얼음 조각을 쏘아 바닥 10~15칸을 얼려요. 5초 뒤에 한 번 더!\n얼어 있는 칸은 지금 색 그대로 고정돼서 아무도 덮어 칠할 수 없어요.\n얼음은 3~8초 뒤에 깜빡이다가 녹아요.\n\n<b>팁</b>  내 색 칸이 얼면 이득! 상대 색이 얼었다면 녹는 순간을 노리세요."
+  codexDescription: "\uC810\uD504\uD558\uBA70 \uC5BC\uC74C \uC870\uAC01\uC744 \uC3D8\uC544
+    \uBC14\uB2E5 10~15\uCE78\uC744 \uC5BC\uB824\uC694. 5\uCD08 \uB4A4\uC5D0 \uD55C
+    \uBC88 \uB354!\n\uC5BC\uC5B4 \uC788\uB294 \uCE78\uC740 \uC9C0\uAE08 \uC0C9 \uADF8\uB300\uB85C
+    \uACE0\uC815\uB3FC\uC11C \uC544\uBB34\uB3C4 \uB36E\uC5B4 \uCE60\uD560 \uC218
+    \uC5C6\uC5B4\uC694.\n\uC5BC\uC74C\uC740 3~8\uCD08 \uB4A4\uC5D0 \uAE5C\uBE61\uC774\uB2E4\uAC00
+    \uB179\uC544\uC694.\n\n<b>\uD301</b>  \uB0B4 \uC0C9 \uCE78\uC774 \uC5BC\uBA74
+    \uC774\uB4DD! \uC0C1\uB300 \uC0C9\uC774 \uC5BC\uC5C8\uB2E4\uBA74 \uB179\uB294
+    \uC21C\uAC04\uC744 \uB178\uB9AC\uC138\uC694."
   icon: {fileID: 21300000, guid: 9747aa640308cac479db851a6611508a, type: 3}
   category: 0
   prefab: {fileID: 7785375316532452109, guid: 0099c21e70871304fadbdb47fe323796, type: 3}

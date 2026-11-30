@@ -149,11 +149,11 @@ namespace Animal
             yield return new WaitForSeconds(undergroundTime);
 
             Vector2Int to = PickCell(from);
+            TeleportTo(Grid.CellToWorld(to, transform.position.y));   // 숨어 있을 때 미리 이동 (온라인: 위치가 튀어나오기 신호보다 먼저 도착)
+            transform.rotation = Quaternion.LookRotation(AnimalFx.DirectionToCamera());
             SendEvent(EventMound, to.x, to.y);
             yield return MoundFx(to);
 
-            TeleportTo(Grid.CellToWorld(to, transform.position.y));   // 온라인: 상대 PC도 바로 이동
-            transform.rotation = Quaternion.LookRotation(AnimalFx.DirectionToCamera());
             SendEvent(EventPop, Pack(to), (int)color);
             yield return PopModel(to, () => PaintArea(to, paintRadius, color), color);   // 튀어나오는 순간 3×3 칠하기
 
