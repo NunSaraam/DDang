@@ -369,7 +369,6 @@ GameObject:
   - component: {fileID: 9062332}
   - component: {fileID: 9062331}
   - component: {fileID: 9062335}
-  - component: {fileID: 9062336}
   - component: {fileID: 9062338}
   - component: {fileID: 9062337}
   m_Layer: 5
@@ -484,23 +483,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UI.RoundStatusUI
   statusText: {fileID: 1419737995}
---- !u!114 &9062336
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9062330}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 70859675f9a325b4196f01ba8f6943c1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::UI.AnimalWarningUI
-  panel: {fileID: 487670299}
-  icon: {fileID: 152550046}
-  nameText: {fileID: 1836527478}
-  showTime: 3
-  fadeTime: 0.2
 --- !u!114 &9062337
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -733,7 +715,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
   m_AnchoredPosition: {x: 50, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: 150, y: 150}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!114 &152550046
 MonoBehaviour:
@@ -1476,8 +1458,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 0, y: -20}
-  m_SizeDelta: {x: 500, y: 200}
+  m_AnchoredPosition: {x: 0, y: -2}
+  m_SizeDelta: {x: 600, y: 300}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &487670301
 MonoBehaviour:
@@ -3428,11 +3410,11 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 487670300}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 60, y: 0}
-  m_SizeDelta: {x: 300, y: 150}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 1, y: 0.5}
+  m_AnchorMax: {x: 1, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 400, y: 150}
+  m_Pivot: {x: 1, y: 0.5}
 --- !u!114 &1836527478
 MonoBehaviour:
   m_ObjectHideFlags: 0
