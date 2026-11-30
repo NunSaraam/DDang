@@ -57,7 +57,7 @@ namespace Animal
         {
             Pending = PickNext();
             if (Pending == null) return;
-            Warned?.Invoke(Pending);
+            Announce(Pending);
             if (OnlineSession.IsOnline && OnlineRound.Instance != null)
                 OnlineRound.Instance.SendAnimalWarning(roster.IndexOf(Pending));   // 상대 PC도 경고
         }
@@ -120,6 +120,7 @@ namespace Animal
             else Current = Instantiate(data.prefab, pos, Quaternion.identity);
 
             Current.Begin(data, grid);
+            AnimalCodex.Unlock(data);                                   // 경고 없이 바로 등장한 경우도 해금
             Spawned?.Invoke(Current);
         }
 
@@ -128,7 +129,14 @@ namespace Animal
         {
             if (index < 0 || index >= roster.Count) return;
             Pending = roster[index];
-            Warned?.Invoke(Pending);
+            Announce(Pending);
+        }
+
+        // 경고: 처음 만난 동물이면 도감 해금 → 경고 UI
+        private void Announce(AnimalData data)
+        {
+            AnimalCodex.Unlock(data);
+            Warned?.Invoke(data);
         }
 
         public void FollowSpawn(AnimalBase animal, int index)
@@ -137,6 +145,7 @@ namespace Animal
             Pending = null;
             Current = animal;
             animal.BeginRemote(roster[index], FindAnyObjectByType<GridGenerator>());
+            AnimalCodex.Unlock(roster[index]);
             Spawned?.Invoke(animal);
         }
 

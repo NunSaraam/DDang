@@ -3,7 +3,7 @@ using Animal;
 
 namespace UI
 {
-    // 동물 경고: 경고(27초) → 아이콘·"○○ 등장!" 표시, 등장(30초) → 닫기
+    // 동물 경고: 경고(27초) → 아이콘·"○○ 등장!"·설명 표시, 등장(30초) → 닫기
     public class AnimalWarningPresenter : IDisposable
     {
         private readonly AnimalManager animals;
@@ -24,7 +24,7 @@ namespace UI
             animals.Spawned -= OnSpawned;
         }
 
-        private void OnWarned(AnimalData data) => view.Show(data.icon, $"{data.displayName} 등장!");
+        private void OnWarned(AnimalData data) => view.Show(data.icon, $"{data.displayName} 등장!", data.description);
         private void OnSpawned(AnimalBase animal) => view.Hide();
     }
 }

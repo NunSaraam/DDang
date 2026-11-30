@@ -2,11 +2,16 @@ using UnityEngine;
 
 namespace Store
 {
-    // P1 구역에 증강·새로고침·레디 타일. P2 구역은 맵 중심 기준 점대칭 위치
+    // P1 구역에 증강·새로고침·레디 타일. P2 구역은 맞은편에 대칭으로 (선대칭 또는 점대칭)
     public class StoreTileGenerator : MonoBehaviour
     {
+        public enum MirrorMode { Line, Point }
+
         public GameObject shopTilePrefab;
         [SerializeField] private int gridSize = 15;
+
+        [Header("P2 배치")]
+        [SerializeField] private MirrorMode p2Mirror = MirrorMode.Line;    // Line = 마주 보는 대칭 (순서 같음), Point = 점대칭 (기존)
 
         [Header("P1 구역 (칸 좌표 x, z)")]
         [SerializeField] private Vector2Int augmentPos = new(7, 3);
@@ -33,7 +38,10 @@ namespace Store
 
         private void Spawn(PlayerType owner, StoreTileType type, Vector2Int cell, bool mirror, Sprite icon)
         {
-            if (mirror) cell = new Vector2Int(gridSize - 1 - cell.x, gridSize - 1 - cell.y);
+            if (mirror)
+                cell = p2Mirror == MirrorMode.Line
+                    ? new Vector2Int(cell.x, gridSize - 1 - cell.y)                    // 선대칭: 줄만 건너편으로
+                    : new Vector2Int(gridSize - 1 - cell.x, gridSize - 1 - cell.y);    // 점대칭 (기존)
             Vector3 pos = new Vector3(cell.x + 0.5f, 0.51f, cell.y + 0.5f);
             GameObject tile = Instantiate(shopTilePrefab, pos, Quaternion.identity);
             tile.GetComponent<StoreTile>().Setup(owner, type, icon);

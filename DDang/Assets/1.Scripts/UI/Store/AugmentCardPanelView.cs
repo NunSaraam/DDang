@@ -49,8 +49,9 @@ namespace UI
         public void SetTitle(string text) => titleText.text = text;
         public void SetHint(string text) => hintText.text = text;
 
-        public void ShowCard(int index, string title, string effect, string tag, string price, Color color, Sprite icon, bool sold) =>
-            cards[index].Show(title, effect, tag, price, color, icon, sold);
+        // tier: 0 실버 / 1 골드 / 2 프리즘, -1 = 등급 없음 (디버프)
+        public void ShowCard(int index, string title, string effect, string tag, string price, Color color, Sprite icon, bool sold, int tier = -1) =>
+            cards[index].Show(title, effect, tag, price, color, icon, sold, tier);
 
         public void SetSelected(int index)
         {

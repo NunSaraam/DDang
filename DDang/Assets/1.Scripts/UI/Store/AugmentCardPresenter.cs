@@ -118,7 +118,7 @@ namespace UI
                     string price = o.Sold ? "구매 완료" : $"{store.GetPrice(Owner)} 당근";
                     view.ShowCard(i, o.Augment.displayName, o.Augment.Describe(o.Tier),
                         StoreSettings.TagName(o.Augment.tag),           // TODO: 태그 진행도 (예: 이동 2/3)
-                        price, store.Settings.tierColors[(int)o.Tier], o.Augment.icon, o.Sold);
+                        price, store.Settings.tierColors[(int)o.Tier], o.Augment.icon, o.Sold, (int)o.Tier);
                 }
             }
             else if (mode == Mode.Debuff)
