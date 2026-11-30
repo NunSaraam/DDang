@@ -190,6 +190,47 @@ def build_owl():
     put(3,9,9,9); put(9,9,9,9)                  # 볼
     return v
 
+def build_mole():
+    # 안전모 두더지: 흙더미에서 상반신, 둥글게 다듬은 노란 안전모(차양·능선·테 두른 랜턴), 반짝이 2×2 눈,
+    # 큰 분홍 코, 앞니, 분홍 볼, 분홍 삽 앞발
+    PAL.clear(); PAL.update({1: ("Fur", (0.40, 0.33, 0.36)), 2: ("FurDark", (0.27, 0.22, 0.25)),
+        3: ("Nose", (1.00, 0.45, 0.58)), 4: ("Paw", (1.00, 0.68, 0.72)), 5: ("Black", (0.07, 0.05, 0.06)),
+        6: ("Helmet", (1.00, 0.80, 0.12)), 7: ("Lamp", (1.00, 1.00, 0.70)), 8: ("Dirt", (0.50, 0.33, 0.19)),
+        9: ("DirtDark", (0.36, 0.23, 0.13)), 10: ("Belly", (0.62, 0.54, 0.55)), 11: ("Blush", (1.00, 0.58, 0.66)),
+        12: ("White", (1.00, 1.00, 1.00)), 13: ("Claw", (1.00, 0.90, 0.88)), 14: ("HelmetDark", (0.93, 0.64, 0.06)),
+        15: ("LampFrame", (0.36, 0.35, 0.38))})
+    v = np.zeros((12, 17, 10), dtype=int)
+    def box(x0,x1,y0,y1,z0,z1,c): v[x0:x1+1, y0:y1+1, z0:z1+1] = c
+    def put(x,y,z,c): v[x,y,z] = c
+
+    box(1,10,0,0,0,9,8); box(0,11,0,0,1,8,8)    # 흙더미 바닥
+    box(1,10,1,1,1,8,8)                         # 흙더미 둘레
+    for (x,y,z) in ((0,1,4),(11,1,5),(3,1,0),(8,1,9),(10,1,1)): put(x,y,z,9)
+    put(1,2,2,8); put(10,2,6,8); put(2,2,8,8)
+    box(2,9,1,8,2,7,1)                          # 몸통
+    for x in (2,9):
+        for z in (2,7): box(x,x,2,12,z,z,0)
+    box(4,7,2,6,8,8,10)                         # 배
+    box(2,9,9,12,2,7,1)                         # 머리
+    for x in (2,9):
+        for z in (2,7): put(x,12,z,0)
+    box(2,9,9,9,2,2,2)                          # 뒷머리 그늘
+    box(4,7,8,9,8,8,1)                          # 주둥이
+    box(5,6,9,10,9,9,3); put(4,9,9,3); put(7,9,9,3)   # 큰 분홍 코
+    put(5,8,9,12); put(6,8,9,12)                # 앞니
+    for ex in (3,7):                            # 반짝이 2×2 눈
+        box(ex,ex+1,10,11,7,7,5); put(ex,11,7,12)
+    put(3,9,7,11); put(8,9,7,11)                # 볼
+    box(1,3,3,4,7,9,4); box(8,10,3,4,7,9,4)     # 앞발
+    box(1,3,2,2,8,9,13); box(8,10,2,2,8,9,13)   # 발톱
+    box(2,9,13,13,2,7,6); box(1,1,13,13,3,6,6); box(10,10,13,13,3,6,6)   # 안전모 챙
+    box(3,8,13,13,8,8,6)                        # 앞 차양
+    box(3,8,14,14,2,7,6); box(2,9,14,14,3,6,6)  # 지붕 아랫단
+    box(4,7,15,15,3,6,6); box(3,8,15,15,4,5,6)  # 지붕 윗단
+    box(5,6,16,16,3,6,14); box(5,6,15,15,2,2,14); box(5,6,15,15,7,7,14)   # 가운데 능선
+    box(4,7,14,14,8,8,15); box(5,6,14,14,8,8,7) # 랜턴 테 + 불빛
+    return v
+
 def export_obj(v, name, scale):
     W,H,L = v.shape
     cx, cz = W/2, L/2
@@ -252,6 +293,6 @@ if __name__=="__main__":
     import sys
     name = sys.argv[1] if len(sys.argv) > 1 else "Tiger"     # python voxel_model.py Penguin
     v = {"Tiger": build_tiger, "Penguin": build_penguin,
-         "Chicken": build_chicken, "Bull": build_bull, "Owl": build_owl}[name]()
+         "Chicken": build_chicken, "Bull": build_bull, "Owl": build_owl, "Mole": build_mole}[name]()
     preview(v,"preview.png")
     print("faces", export_obj(v,name,0.055))
