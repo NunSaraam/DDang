@@ -1,0 +1,70 @@
+newmtl GiraffeNeck_Yellow
+Ka 0 0 0
+Kd 0.980 0.760 0.320
+Ks 0 0 0
+d 1
+illum 1
+
+newmtl GiraffeNeck_Patch
+Ka 0 0 0
+Kd 0.580 0.320 0.130
+Ks 0 0 0
+d 1
+illum 1
+
+newmtl GiraffeNeck_Cream
+Ka 0 0 0
+Kd 1.000 0.930 0.740
+Ks 0 0 0
+d 1
+illum 1
+
+newmtl GiraffeNeck_Black
+Ka 0 0 0
+Kd 0.070 0.050 0.050
+Ks 0 0 0
+d 1
+illum 1
+
+newmtl GiraffeNeck_White
+Ka 0 0 0
+Kd 1.000 1.000 1.000
+Ks 0 0 0
+d 1
+illum 1
+
+newmtl GiraffeNeck_Horn
+Ka 0 0 0
+Kd 0.550 0.360 0.180
+Ks 0 0 0
+d 1
+illum 1
+
+newmtl GiraffeNeck_Lid
+Ka 0 0 0
+Kd 0.860 0.600 0.220
+Ks 0 0 0
+d 1
+illum 1
+
+newmtl GiraffeNeck_Hoof
+Ka 0 0 0
+Kd 0.300 0.200 0.120
+Ks 0 0 0
+d 1
+illum 1
+
+newmtl GiraffeNeck_Tongue
+Ka 0 0 0
+Kd 0.550 0.380 0.800
+Ks 0 0 0
+d 1
+illum 1
+
+newmtl GiraffeNeck_HornTip
+Ka 0 0 0
+Kd 0.300 0.180 0.090
+Ks 0 0 0
+d 1
+illum 1
+

@@ -7615,7 +7615,8 @@ PrefabInstance:
         type: 3}
       propertyPath: forceAnimal
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 11400000, guid: 68455b181231b694ea40c3d231fc72aa,
+        type: 2}
     - target: {fileID: 4709924561140956346, guid: 3727b1c499392bd4a9079586122d60cf,
         type: 3}
       propertyPath: m_LocalPosition.x

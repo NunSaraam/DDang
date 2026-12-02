@@ -231,6 +231,74 @@ def build_mole():
     box(4,7,14,14,8,8,15); box(5,6,14,14,8,8,7) # 랜턴 테 + 불빛
     return v
 
+GIRAFFE_PAL = {1: ("Yellow", (0.98, 0.76, 0.32)), 2: ("Patch", (0.58, 0.32, 0.13)), 3: ("Cream", (1.00, 0.93, 0.74)),
+    4: ("Black", (0.07, 0.05, 0.05)), 5: ("White", (1.00, 1.00, 1.00)), 6: ("Horn", (0.55, 0.36, 0.18)),
+    7: ("Lid", (0.86, 0.60, 0.22)), 8: ("Hoof", (0.30, 0.20, 0.12)), 9: ("Tongue", (0.55, 0.38, 0.80)),
+    10: ("HornTip", (0.30, 0.18, 0.09))}
+
+def _smug_eye(v, x0, x1, y, z, glint_x):
+    # 반쯤 감긴 눈: 윗줄 눈꺼풀, 아랫줄 까만 눈 + 반짝이
+    v[x0:x1+1, y+1, z] = 7; v[x0:x1+1, y, z] = 4; v[glint_x, y, z] = 5
+
+def build_giraffe():
+    # 맵 위 기린 (진한 황금색, 짙은 무늬, 굵은 목·다리·뿔, 동그란 큰 눈 + 씩 웃는 입)
+    # 높이 36칸 → 프리팹 Scale 1.8에서 약 3.6 (카메라 높이 약 4.5보다 낮아야 얼굴이 보임)
+    PAL.clear(); PAL.update(GIRAFFE_PAL)
+    v = np.zeros((13, 36, 17), dtype=int)
+    def box(x0,x1,y0,y1,z0,z1,c): v[x0:x1+1, y0:y1+1, z0:z1+1] = c
+    def put(x,y,z,c): v[x,y,z] = c
+    for lx in (3, 8):                           # 굵은 다리 + 발굽
+        for lz in (2, 11):
+            box(lx,lx+1,0,9,lz,lz+1,1); box(lx,lx+1,0,1,lz,lz+1,8); put(lx,6,lz+1,2)
+    box(2,10,10,15,1,13,1)                      # 몸통
+    for (px,py,pz) in ((2,13,3),(2,11,7),(2,13,10),(10,12,2),(10,14,6),(10,11,10),(4,15,3),(7,15,6),(4,15,10),(8,15,11)):
+        for dx in range(2):
+            for dz in range(2):
+                x = px if px in (2, 10) else px + dx
+                y = 15 if py == 15 else py - dx
+                if v[x, y, pz+dz] != 0: v[x, y, pz+dz] = 2
+    box(6,6,11,14,0,0,1); box(6,6,9,10,0,0,8)   # 꼬리 + 술
+    box(5,8,16,27,9,12,1)                       # 굵은 목
+    for y in (17, 21, 25):
+        box(5,6,y,y+1,12,12,2); box(7,8,y+2,y+3,12,12,2); put(5,y+2,10,2); put(8,y,10,2)
+    box(6,7,16,28,8,8,2)                        # 갈기
+    box(3,10,27,32,9,15,1)                      # 큰 머리
+    for x in (3, 10):
+        for z in (9, 15): put(x,32,z,0)
+    box(4,9,27,28,16,16,3); box(5,8,29,29,16,16,3)   # 둥근 주둥이
+    put(5,29,16,2); put(8,29,16,2)              # 콧구멍
+    put(6,27,16,4); put(7,27,16,4)              # 씩 웃는 입
+    box(4,5,30,31,15,15,4); box(8,9,30,31,15,15,4); put(4,31,15,5); put(8,31,15,5)   # 동그란 큰 눈 + 반짝이
+    box(1,2,31,31,11,12,1); box(11,12,31,31,11,12,1); put(1,31,13,2); put(12,31,13,2)   # 귀
+    box(4,5,33,34,11,12,6); box(8,9,33,34,11,12,6); box(4,5,35,35,11,12,10); box(8,9,35,35,11,12,10)   # 굵은 뿔
+    put(6,32,11,2); put(7,32,13,2)              # 머리 무늬
+    return v
+
+def build_giraffe_neck():
+    # 화면 앞에 띄울 굵은 목 8×8 + 큰 머리 14칸 (원점 = 목 아래 끝, 얼굴 +z)
+    PAL.clear(); PAL.update(GIRAFFE_PAL)
+    v = np.zeros((16, 52, 12), dtype=int)
+    def box(x0,x1,y0,y1,z0,z1,c): v[x0:x1+1, y0:y1+1, z0:z1+1] = c
+    def put(x,y,z,c): v[x,y,z] = c
+    box(4,11,0,40,2,9,1)                        # 굵은 목
+    for i, y in enumerate((1, 8, 15, 22, 29, 35)):   # 큰 무늬
+        fx = 5 if i % 2 == 0 else 8; box(fx,fx+2,y,y+3,9,9,2)
+        fx2 = 9 if i % 2 == 0 else 4; box(fx2,fx2+1,y+4,y+5,9,9,2)
+        sx = 11 if i % 2 == 0 else 4; box(sx,sx,y+2,y+4,4,7,2)
+    box(1,14,41,48,1,10,1)                      # 큰 머리
+    for x in (1, 14):
+        for y in (41, 48):
+            for z in (1, 10): put(x,y,z,0)
+    box(4,11,41,43,11,11,3); box(5,10,44,44,11,11,3)   # 둥근 주둥이
+    put(6,43,11,2); put(9,43,11,2)              # 콧구멍
+    put(5,42,11,4); put(10,42,11,4); box(6,9,41,41,11,11,4)   # 씩 웃는 입 (U자)
+    for ex in (3, 10): box(ex,ex+2,45,47,10,10,4); put(ex,47,10,5)   # 큰 3×3 눈 + 반짝이
+    box(3,5,48,48,10,10,1); box(10,12,48,48,10,10,1)
+    box(0,0,46,46,4,6,1); box(15,15,46,46,4,6,1); put(0,46,7,2); put(15,46,7,2)          # 귀
+    box(4,5,49,50,4,5,6); box(10,11,49,50,4,5,6); box(4,5,51,51,4,5,10); box(10,11,51,51,4,5,10)   # 굵은 뿔
+    box(7,8,48,48,3,5,2); put(3,48,6,2); put(12,48,3,2)      # 머리 무늬
+    return v
+
 def export_obj(v, name, scale):
     W,H,L = v.shape
     cx, cz = W/2, L/2
@@ -293,6 +361,7 @@ if __name__=="__main__":
     import sys
     name = sys.argv[1] if len(sys.argv) > 1 else "Tiger"     # python voxel_model.py Penguin
     v = {"Tiger": build_tiger, "Penguin": build_penguin,
-         "Chicken": build_chicken, "Bull": build_bull, "Owl": build_owl, "Mole": build_mole}[name]()
+         "Chicken": build_chicken, "Bull": build_bull, "Owl": build_owl, "Mole": build_mole,
+         "Giraffe": build_giraffe, "GiraffeNeck": build_giraffe_neck}[name]()
     preview(v,"preview.png")
     print("faces", export_obj(v,name,0.055))
