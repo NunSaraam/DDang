@@ -299,6 +299,57 @@ def build_giraffe_neck():
     box(7,8,48,48,3,5,2); put(3,48,6,2); put(12,48,3,2)      # 머리 무늬
     return v
 
+def build_whale():
+    # 고래 v2: 옆모습이 보이게 세울 길쭉한 고래 (머리 +z, 꼬리 -z). 게임에서는 카메라와 직각으로 세워서
+    # 옆구리(눈·입선)가 화면을 봄. 큰 머리 → 꼬리로 가늘어지는 몸, 긴 입선, 하얀 배 주름, 몸 옆 작은 눈,
+    # 옆지느러미, 위로 휘어 올라간 꼬리 + 가로로 넓은 꼬리지느러미, 머리 위 숨구멍
+    PAL.clear(); PAL.update({1: ("Blue", (0.38, 0.62, 0.96)), 2: ("BlueDark", (0.22, 0.42, 0.80)),
+        3: ("Belly", (0.95, 0.97, 1.00)), 4: ("Pleat", (0.70, 0.80, 0.95)), 5: ("Black", (0.05, 0.06, 0.10)),
+        6: ("White", (1.00, 1.00, 1.00)), 7: ("Blush", (1.00, 0.62, 0.72)), 8: ("Blowhole", (0.16, 0.30, 0.60)),
+        9: ("Mouth", (0.12, 0.20, 0.42))})
+    W, H, L = 14, 15, 36
+    v = np.zeros((W, H, L), dtype=int)
+    def box(x0,x1,y0,y1,z0,z1,c): v[x0:x1+1, y0:y1+1, z0:z1+1] = c
+    def put(x,y,z,c): v[x,y,z] = c
+    for z in range(4, L):                       # 몸통 (머리 크고 뭉툭, 뒤로 가늘어짐)
+        zc = z + 0.5
+        k = 1.0 if zc >= 22 else max(0.0, (zc - 4) / 18.0)
+        rx = 2.2 + 4.3 * k ** 0.5; ry = 2.0 + 4.0 * k ** 0.5
+        cy = 1.2 + ry
+        if zc > 31:
+            f = (zc - 31) / 5.0
+            rx *= max(0, 1 - f*f) ** 0.5; ry *= max(0, 1 - f*f*0.8) ** 0.5
+        for x in range(W):
+            for y in range(H):
+                if rx > 0 and ry > 0 and ((x+0.5-7)/rx)**2 + ((y+0.5-cy)/ry)**2 <= 1:
+                    v[x,y,z] = 2 if y + 0.5 > cy + ry * 0.45 else 1
+    box(6,7,3,5,3,5,1); box(6,7,5,7,1,3,1); box(6,7,7,9,0,1,2)   # 위로 휘는 꼬리자루
+    box(1,12,10,10,0,2,2); box(0,2,11,11,0,1,2); box(11,13,11,11,0,1,2); put(6,10,2,0); put(7,10,2,0)   # 꼬리지느러미
+    for x in range(W):                          # 하얀 배 + 주름
+        for y in range(4):
+            for z in range(16, L):
+                if v[x,y,z] == 0: continue
+                surf = y == 0 or v[x,y-1,z] == 0 or x == 0 or x == W-1 or v[x-1,y,z] == 0 or v[x+1,y,z] == 0
+                if surf and abs(x+0.5-7) < 4.5: v[x,y,z] = 4 if z % 2 == 0 else 3
+    for side in (0, 1):                         # 양옆: 입선, 입꼬리, 눈, 반짝이, 볼
+        def outer(y, z):
+            xs = range(W) if side == 0 else range(W-1, -1, -1)
+            for x in xs:
+                if v[x,y,z] != 0: return x
+            return -1
+        def paint(y, z, c):
+            x = outer(y, z)
+            if x >= 0: v[x,y,z] = c
+        for z in range(21, 35): paint(4, z, 9)
+        paint(5,21,9); paint(5,20,9)
+        for (y,z) in ((6,23),(7,23),(6,24),(7,24)): paint(y, z, 5)
+        paint(7,23,6); paint(5,24,7); paint(5,25,7)
+    box(0,1,1,2,17,20,2); box(12,13,1,2,17,20,2); put(0,1,16,2); put(13,1,16,2)   # 옆지느러미
+    for y in range(H-1, -1, -1):                # 숨구멍 (머리 위)
+        if v[6,y,27] != 0:
+            v[6,y,27] = v[7,y,27] = v[6,y,26] = v[7,y,26] = 8; break
+    return v
+
 def export_obj(v, name, scale):
     W,H,L = v.shape
     cx, cz = W/2, L/2
@@ -362,6 +413,6 @@ if __name__=="__main__":
     name = sys.argv[1] if len(sys.argv) > 1 else "Tiger"     # python voxel_model.py Penguin
     v = {"Tiger": build_tiger, "Penguin": build_penguin,
          "Chicken": build_chicken, "Bull": build_bull, "Owl": build_owl, "Mole": build_mole,
-         "Giraffe": build_giraffe, "GiraffeNeck": build_giraffe_neck}[name]()
+         "Giraffe": build_giraffe, "GiraffeNeck": build_giraffe_neck, "Whale": build_whale}[name]()
     preview(v,"preview.png")
     print("faces", export_obj(v,name,0.055))

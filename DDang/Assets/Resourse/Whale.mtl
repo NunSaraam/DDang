@@ -1,0 +1,63 @@
+newmtl Whale_Blue
+Ka 0 0 0
+Kd 0.380 0.620 0.960
+Ks 0 0 0
+d 1
+illum 1
+
+newmtl Whale_BlueDark
+Ka 0 0 0
+Kd 0.220 0.420 0.800
+Ks 0 0 0
+d 1
+illum 1
+
+newmtl Whale_Belly
+Ka 0 0 0
+Kd 0.950 0.970 1.000
+Ks 0 0 0
+d 1
+illum 1
+
+newmtl Whale_Pleat
+Ka 0 0 0
+Kd 0.700 0.800 0.950
+Ks 0 0 0
+d 1
+illum 1
+
+newmtl Whale_Black
+Ka 0 0 0
+Kd 0.050 0.060 0.100
+Ks 0 0 0
+d 1
+illum 1
+
+newmtl Whale_White
+Ka 0 0 0
+Kd 1.000 1.000 1.000
+Ks 0 0 0
+d 1
+illum 1
+
+newmtl Whale_Blush
+Ka 0 0 0
+Kd 1.000 0.620 0.720
+Ks 0 0 0
+d 1
+illum 1
+
+newmtl Whale_Blowhole
+Ka 0 0 0
+Kd 0.160 0.300 0.600
+Ks 0 0 0
+d 1
+illum 1
+
+newmtl Whale_Mouth
+Ka 0 0 0
+Kd 0.120 0.200 0.420
+Ks 0 0 0
+d 1
+illum 1
+
