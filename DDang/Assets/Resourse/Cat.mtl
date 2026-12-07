@@ -1,0 +1,42 @@
+newmtl Cat_Orange
+Ka 0 0 0
+Kd 1.000 0.660 0.300
+Ks 0 0 0
+d 1
+illum 1
+
+newmtl Cat_Stripe
+Ka 0 0 0
+Kd 0.860 0.440 0.140
+Ks 0 0 0
+d 1
+illum 1
+
+newmtl Cat_White
+Ka 0 0 0
+Kd 1.000 0.970 0.920
+Ks 0 0 0
+d 1
+illum 1
+
+newmtl Cat_Black
+Ka 0 0 0
+Kd 0.080 0.050 0.050
+Ks 0 0 0
+d 1
+illum 1
+
+newmtl Cat_Glint
+Ka 0 0 0
+Kd 1.000 1.000 1.000
+Ks 0 0 0
+d 1
+illum 1
+
+newmtl Cat_Pink
+Ka 0 0 0
+Kd 1.000 0.580 0.660
+Ks 0 0 0
+d 1
+illum 1
+

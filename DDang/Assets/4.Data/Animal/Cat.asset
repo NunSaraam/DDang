@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c897357476678e944adcb256823daf82, type: 3}
+  m_Name: Cat
+  m_EditorClassIdentifier: Assembly-CSharp::Animal.AnimalData
+  displayName: "\uACE0\uC591\uC774"
+  description: "\uAC00\uAE4C\uC774 \uAC00\uBA74 \uAE5C\uC9DD! \uC0C1\uB300 \uC0C9\uC744
+    \uCE60\uD558\uACE0 \uB3C4\uB9DD\uAC00\uC694"
+  codexDescription: "\uC549\uC544\uC11C \uC26C\uB2E4\uAC00 \uAC00\uB054 \uC5B4\uC2AC\uB801\uAC70\uB824\uC694.\n2\uCE78
+    \uC548\uC73C\uB85C \uB2E4\uAC00\uC624\uBA74 \uAE5C\uC9DD \uB180\uB77C \uD384\uCA4D
+    \uB6F0\uBA74\uC11C, \uB2E4\uAC00\uC628 \uD1A0\uB07C\uC758 <b>\uC0C1\uB300 \uC0C9</b>\uC73C\uB85C
+    \uC8FC\uBCC0 3\xD73\uC744 \uCE60\uD558\uACE0 \uBA40\uB9AC \uB3C4\uB9DD\uAC00\uC694.\n\n<b>\uD301</b> 
+    \uACE0\uC591\uC774 \uADFC\uCC98\uB294 \uC870\uC2EC! \uC0C1\uB300\uB97C \uACE0\uC591\uC774
+    \uCABD\uC73C\uB85C \uBAB0\uC544 \uBCF4\uC138\uC694."
+  icon: {fileID: 21300000, guid: e2ce22b55bec467cb975c9c480a1f5c1, type: 3}
+  category: 0
+  prefab: {fileID: 4516895729216970985, guid: dbcd7a09d8011d540bc67be1ba67127e, type: 3}
+  duration: 20
+  spawnArea: 0
+  inRotation: 1
+  onlineReady: 1

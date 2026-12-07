@@ -350,6 +350,40 @@ def build_whale():
             v[6,y,27] = v[7,y,27] = v[6,y,26] = v[7,y,26] = 8; break
     return v
 
+def build_cat():
+    # 고양이 v2: 네 발로 걷는 주황 줄무늬 고양이 (머리 +z, 꼬리 -z). 수평 몸통 + 다리 4개(흰 발), 흰 배,
+    # 등·옆 줄무늬, 위로 솟아 끝이 말린 꼬리, 큰 머리, 크고 뾰족한 귀, 흰 주둥이, 분홍 코, 반짝이 큰 눈, 볼, 이마 M 줄무늬
+    PAL.clear(); PAL.update({1: ("Orange", (1.00, 0.66, 0.30)), 2: ("Stripe", (0.86, 0.44, 0.14)),
+        3: ("White", (1.00, 0.97, 0.92)), 4: ("Black", (0.08, 0.05, 0.05)), 5: ("Glint", (1.00, 1.00, 1.00)),
+        6: ("Pink", (1.00, 0.58, 0.66))})
+    v = np.zeros((10, 17, 21), dtype=int)
+    def box(x0,x1,y0,y1,z0,z1,c): v[x0:x1+1, y0:y1+1, z0:z1+1] = c
+    def put(x,y,z,c): v[x,y,z] = c
+    for lx in (2, 6):                           # 다리 4개 + 흰 발
+        for lz in (3, 12):
+            box(lx,lx+1,0,3,lz,lz+1,1); box(lx,lx+1,0,0,lz,lz+1,3)
+    box(2,7,4,8,2,14,1)                         # 몸통
+    for x in (2, 7):
+        for z in (2, 14): put(x,8,z,0)
+    box(3,6,4,4,5,12,3)                         # 흰 배
+    for z in (4, 7, 10): box(3,6,8,8,z,z,2); box(2,2,6,8,z,z,2); box(7,7,6,8,z,z,2)   # 줄무늬
+    box(4,5,7,8,0,1,1); box(4,5,9,12,0,0,1); box(4,5,13,13,1,2,1)                      # 꼬리
+    box(4,5,10,10,0,0,2); box(4,5,12,12,0,0,2); put(4,13,2,2); put(5,13,2,2)
+    box(1,8,7,13,13,19,1)                       # 큰 머리
+    for x in (1, 8):
+        for y in (7, 13):
+            for z in (13, 19): put(x,y,z,0)
+    box(1,3,14,14,15,17,1); box(1,2,15,15,16,17,1); put(1,16,16,1)   # 왼쪽 귀
+    box(6,8,14,14,15,17,1); box(7,8,15,15,16,17,1); put(8,16,16,1)   # 오른쪽 귀
+    for (x,y) in ((2,14),(2,15),(7,14),(7,15)): put(x,y,17,6)          # 귀 안쪽 분홍
+    put(3,13,19,2); put(4,12,19,2); put(5,12,19,2); put(6,13,19,2)   # 이마 M 줄무늬
+    box(3,6,13,13,15,15,2); box(3,6,13,13,17,17,2)
+    box(3,6,7,9,20,20,3); box(2,7,7,8,19,19,3)  # 흰 주둥이
+    put(4,9,20,6); put(5,9,20,6); put(4,7,20,4); put(5,7,20,4)       # 코, 입
+    box(2,3,10,11,19,19,4); box(6,7,10,11,19,19,4); put(2,11,19,5); put(6,11,19,5)   # 반짝이 큰 눈
+    put(1,9,18,6); put(8,9,18,6)                # 볼
+    return v
+
 def export_obj(v, name, scale):
     W,H,L = v.shape
     cx, cz = W/2, L/2
@@ -413,6 +447,6 @@ if __name__=="__main__":
     name = sys.argv[1] if len(sys.argv) > 1 else "Tiger"     # python voxel_model.py Penguin
     v = {"Tiger": build_tiger, "Penguin": build_penguin,
          "Chicken": build_chicken, "Bull": build_bull, "Owl": build_owl, "Mole": build_mole,
-         "Giraffe": build_giraffe, "GiraffeNeck": build_giraffe_neck, "Whale": build_whale}[name]()
+         "Giraffe": build_giraffe, "GiraffeNeck": build_giraffe_neck, "Whale": build_whale, "Cat": build_cat}[name]()
     preview(v,"preview.png")
     print("faces", export_obj(v,name,0.055))
