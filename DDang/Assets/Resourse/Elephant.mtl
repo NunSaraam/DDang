@@ -1,0 +1,35 @@
+newmtl Elephant_Gray
+Ka 0 0 0
+Kd 0.600 0.600 0.620
+Ks 0 0 0
+d 1
+illum 1
+
+newmtl Elephant_Dark
+Ka 0 0 0
+Kd 0.450 0.450 0.470
+Ks 0 0 0
+d 1
+illum 1
+
+newmtl Elephant_EarPink
+Ka 0 0 0
+Kd 0.950 0.740 0.740
+Ks 0 0 0
+d 1
+illum 1
+
+newmtl Elephant_White
+Ka 0 0 0
+Kd 0.970 0.970 0.950
+Ks 0 0 0
+d 1
+illum 1
+
+newmtl Elephant_Navy
+Ka 0 0 0
+Kd 0.080 0.120 0.220
+Ks 0 0 0
+d 1
+illum 1
+

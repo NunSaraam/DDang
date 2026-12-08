@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c897357476678e944adcb256823daf82, type: 3}
+  m_Name: Elephant
+  m_EditorClassIdentifier: Assembly-CSharp::Animal.AnimalData
+  displayName: "\uCF54\uB07C\uB9AC"
+  description: "\uCFF5\uCFF5! \uBC1F\uC740 \uCE78\uC774 \uD558\uC597\uAC8C \uC9C0\uC6CC\uC838\uC694"
+  codexDescription: "\uCEE4\uB2E4\uB780 \uBAB8(2\xD72)\uC73C\uB85C \uB9F5\uC744 \uC774\uB9AC\uC800\uB9AC
+    \uCFF5\uCFF5 \uB3CC\uC544\uB2E4\uB140\uC694.\n\uCF54\uB07C\uB9AC\uAC00 \uBC1F\uC740
+    \uCE78\uC740 \uB204\uAD6C \uC0C9\uC774\uB4E0 <b>\uD770\uC0C9</b>\uC73C\uB85C
+    \uB3CC\uC544\uAC00\uC694. \uBCBD\uC774\uB098 \uB9F5 \uB05D\uC5D0 \uB2FF\uC73C\uBA74
+    \"\uBFCC\uC6B0~\" \uD558\uACE0 \uBC29\uD5A5\uC744 \uBC14\uAFD4\uC694.\n\uBD80\uB52A\uD788\uBA74
+    2\uCE78 \uBC00\uB824\uB098\uC694.\n\n<b>\uD301</b>  \uCF54\uB07C\uB9AC\uAC00
+    \uCF54\uB97C \uCE58\uCF1C\uB4E4\uBA74 \uCD9C\uBC1C \uC2E0\uD638! \uAC00\uB294
+    \uAE38\uC5D0\uC11C \uBE44\uCF1C\uC11C\uC138\uC694."
+  icon: {fileID: 21300000, guid: 27014b24e0c2490bbdd1733916689974, type: 3}
+  category: 0
+  prefab: {fileID: 6078773968572080606, guid: 13d25bcf7421c8040b8a81da3120a3f6, type: 3}
+  duration: 15
+  spawnArea: 1
+  inRotation: 1
+  onlineReady: 1

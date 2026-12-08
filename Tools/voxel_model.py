@@ -384,6 +384,193 @@ def build_cat():
     put(1,9,18,6); put(8,9,18,6)                # 볼
     return v
 
+def build_elephant():
+    # 코끼리 v4 (사용자 참고 이미지 그대로): 회색 각진 코끼리 (머리 +z, 꼬리 -z), 좌우 대칭 (x <-> W-1-x)
+    # 굵은 기둥 다리 + 진한 발 + 흰 발톱, 계단식으로 둥글린 큰 몸통, 각진 머리 + 이마 계단 주름,
+    # 머리 뒤쪽 옆에 앞을 보고 선 큰 귀(머리보다 위로 솟고 아래로 좁아짐, 진한 테 + 안쪽 밝은 회색),
+    # 계단식으로 앞·아래로 길게 내려와 끝이 위로 선 코 + 네모 콧구멍, ㄴ자 흰 상아, 흰 반짝이 검은 눈, 끝이 진한 꼬리
+    PAL.clear(); PAL.update({1: ("Gray", (0.67, 0.67, 0.68)), 2: ("Dark", (0.40, 0.40, 0.41)),
+        3: ("EarIn", (0.56, 0.56, 0.57)), 4: ("White", (0.97, 0.97, 0.95)), 5: ("Black", (0.03, 0.03, 0.04)),
+        6: ("Mid", (0.58, 0.58, 0.59))})
+    W, H, L = 22, 23, 38
+    v = np.zeros((W, H, L), dtype=int)
+    def m(x, y, z, c):
+        if 0 <= x < W and 0 <= y < H and 0 <= z < L: v[x,y,z] = c; v[W-1-x,y,z] = c
+    def mbox(x0,x1,y0,y1,z0,z1,c):
+        for x in range(x0, x1+1):
+            for y in range(y0, y1+1):
+                for z in range(z0, z1+1): m(x,y,z,c)
+    zo = 3
+    for lz in (zo+1, zo+13):                    # 다리 + 진한 발 + 흰 발톱
+        mbox(5,8,2,8,lz,lz+3,1); mbox(5,8,0,1,lz,lz+3,2)
+        m(5,0,lz+3,4); m(8,0,lz+3,4); m(6,1,lz+3,6); m(7,1,lz+3,6)
+    for y in range(8, 19):                      # 계단식으로 둥글린 몸통
+        inset = 2 if y == 18 else 1 if y in (17, 8) else 0
+        for x in range(4+inset, 11):
+            for z in range(zo+inset, zo+19-inset):
+                if x == 4+inset and z in (zo+inset, zo+18-inset): continue
+                m(x,y,z,1)
+    hz0, hz1 = zo+17, zo+24                     # 머리
+    for y in range(9, 19):
+        front = hz1 - (y-16 if y >= 17 else 0) - (11-y if y <= 10 else 0)
+        side = 1 if y == 18 else 0
+        for x in range(6+side, 11):
+            for z in range(hz0, front+1):
+                if x == 6+side and z == front: continue
+                m(x,y,z,1)
+    mbox(8,10,12,16,hz1+1,hz1+1,1); mbox(9,10,11,15,hz1+2,hz1+2,1)   # 이마 계단 주름
+    for y in (13, 15): mbox(8,8,y,y,hz1+1,hz1+1,6)
+    for y in (12, 14): mbox(9,9,y,y,hz1+2,hz1+2,6)
+    ez = hz0 + 1                                # 귀
+    for x in range(0, 9):
+        for y in range(6, 22):
+            cxe, cye = 3.2, 15.0
+            rx, ry = 4.6, (5.8 if y >= cye else 8.6)
+            if y < cye: rx *= 1.0 - 0.35 * (cye - y) / 8.6
+            d = ((x+0.5-cxe)/rx)**2 + ((y+0.5-cye)/ry)**2
+            if d > 1: continue
+            m(x,y,ez,2); m(x,y,ez+1,3 if d < 0.5 else 2)
+    tz = hz1 + 1                                # 코
+    for k, (y0, y1) in enumerate(((7,12),(6,11),(5,10),(4,9),(3,8),(3,7),(3,6))): mbox(9,10,y0,y1,tz+k,tz+k,1)
+    mbox(9,10,3,9,tz+7,tz+8,1)                  # 위로 선 코끝
+    mbox(10,10,9,9,tz+7,tz+8,0); mbox(10,10,8,8,tz+7,tz+8,2)   # 네모 콧구멍
+    for k in (1, 3, 5): mbox(9,9,9-k,9-k,tz+k,tz+k,6)          # 코 주름
+    mbox(7,8,8,8,tz,tz+2,4); mbox(7,8,9,10,tz+2,tz+2,4)        # ㄴ자 상아
+    mbox(6,7,13,14,hz1,hz1,5); m(7,14,hz1,4); mbox(6,6,13,14,hz1-1,hz1-1,5)   # 눈
+    mbox(10,10,15,16,zo-1,zo-1,1); mbox(10,10,13,15,zo-2,zo-2,1)              # 꼬리
+    mbox(10,10,10,12,zo-3,zo-3,1); mbox(10,10,8,9,zo-3,zo-3,2)
+    return v
+
+def _sweep(v, pts, color, ring_color=0, ring_step=1.0, mirror=False):
+    # pts: (x, y, z, r)를 이은 관(튜브). 표면에 ring_step마다 주름 고리
+    W, H, L = v.shape
+    samples = []; s = 0.0
+    for a, b in zip(pts, pts[1:]):
+        a, b = np.array(a, float), np.array(b, float)
+        ln = np.linalg.norm(b[:3] - a[:3]); n = max(1, int(ln / 0.2))
+        for k in range(n):
+            u = k / n; samples.append(list(a + (b - a) * u) + [s + ln * u])
+        s += ln
+    samples.append(list(pts[-1]) + [s]); S = np.array(samples)
+    for x in range(W):
+        for y in range(H):
+            for z in range(L):
+                d = np.linalg.norm(S[:, :3] - (x+0.5, y+0.5, z+0.5), axis=1) - S[:, 3]
+                i = int(np.argmin(d))
+                if d[i] > 0: continue
+                c = ring_color if ring_color and d[i] > -1.2 and (S[i, 4] % ring_step) < 0.9 else color
+                v[x, y, z] = c
+                if mirror: v[W-1-x, y, z] = c
+
+
+def build_elephant_hd():
+    # 코끼리 v5 (게임에 쓰는 버전): build_elephant()를 2배 해상도로 키우고 코·상아·꼬리를 둥근 단면으로 새로 깎음.
+    # 코 = 굵게 내려와 둥글게 꺾여 위로 서고 주름 고리 + 평평한 끝 + 둥근 콧구멍, 상아 = 끝이 위로 휨,
+    # 꼬리 = 등 뒤에서 뒤로 뻗었다가 아래로 휘고 주름 + 진한 털 술(갈래 3개). export_obj 배율 0.0275 (원래 크기 유지)
+    old = build_elephant(); ow, oh, ol = old.shape; sz = 8
+    v = np.zeros((ow*2, oh*2, ol*2 + sz), dtype=int)
+    for x, y, z in zip(*np.nonzero(old)):
+        if (z >= 28 and y <= 10) or z >= 30 or z < 3: continue      # 옛 코·상아·꼬리
+        v[x*2:x*2+2, y*2:y*2+2, z*2+sz:z*2+sz+2] = old[x, y, z]
+    W, H, L = v.shape; cx = W / 2
+    _sweep(v, [(cx,23,54+sz,5.6),(cx,19,59+sz,5.2),(cx,14,64+sz,4.7),(cx,10.5,68.5+sz,4.3),
+               (cx,9.5,72.5+sz,4.0),(cx,12,76+sz,3.8),(cx,17,77.5+sz,3.6),(cx,21.5,77.5+sz,3.5)], 1, 6, 2.6)
+    for x in range(W):                          # 코끝: 평평하게 + 둥근 콧구멍
+        for y in range(H):
+            for z in range(66+sz, L):
+                if v[x,y,z] == 0: continue
+                r = ((x+0.5-cx)**2 + (z+0.5-77.5-sz)**2) ** 0.5
+                if y >= 23 and r < 5: v[x,y,z] = 0
+                elif y >= 21 and r < 1.9: v[x,y,z] = 0
+                elif y == 20 and r < 1.9: v[x,y,z] = 2
+                elif y == 22 and r < 3.6: v[x,y,z] = 6
+    _sweep(v, [(15,17,53+sz,1.6),(14.6,15.5,58+sz,1.5),(14.4,16.5,62+sz,1.3),(14.4,19.5,64+sz,1.0),(14.6,21.5,64.2+sz,0.7)], 4, mirror=True)
+    _sweep(v, [(cx,33,2+sz,1.9),(cx,32,-2+sz,1.7),(cx,29,-5+sz,1.5),(cx,25,-6.5+sz,1.4),(cx,21,-6.8+sz,1.3)], 1, 6, 2.2)
+    _sweep(v, [(cx,21,-6.8+sz,2.0),(cx,17.5,-6.8+sz,2.2)], 2)
+    for end in ((cx-2,13.5,-7.2+sz,0.8),(cx+2,13.5,-7.2+sz,0.8),(cx,13,-5.4+sz,0.8)):
+        _sweep(v, [(cx,17.5,-6.8+sz,1.1), end], 2)
+    return v
+
+def build_elephant_round():
+    # 코끼리 v6 (지금 게임에 쓰는 것): build_elephant() 해상도 그대로 두고 코·상아·꼬리만 둥근 튜브로 다시 깎음.
+    # (2배 해상도 build_elephant_hd는 "너무 잘게 쪼개져 보인다"는 피드백으로 안 씀) export_obj 배율 0.055
+    old = build_elephant(); ow, oh, ol = old.shape; sz = 3
+    v = np.zeros((ow, oh, ol + sz), dtype=int)
+    for x, y, z in zip(*np.nonzero(old)):
+        if (z >= 28 and y <= 10) or z >= 30 or z < 3: continue      # 옛 코·상아·꼬리
+        v[x, y, z+sz] = old[x, y, z]
+    W, H, L = v.shape; cx = W / 2
+    _sweep(v, [(cx,11.5,27+sz,2.9),(cx,9.5,29.5+sz,2.7),(cx,7,32+sz,2.4),(cx,5.2,34.2+sz,2.2),
+               (cx,4.8,36.2+sz,2.1),(cx,6,38+sz,2.0),(cx,8.5,38.8+sz,1.9),(cx,10.5,38.8+sz,1.9)], 1, 6, 2.0)
+    for x in range(W):                          # 코끝: 평평하게 + 콧구멍
+        for y in range(H):
+            for z in range(33+sz, L):
+                if v[x,y,z] == 0: continue
+                r = ((x+0.5-cx)**2 + (z+0.5-38.8-sz)**2) ** 0.5
+                if y >= 11 and r < 3: v[x,y,z] = 0
+                elif y == 10 and r < 1.1: v[x,y,z] = 2
+    _sweep(v, [(7.6,8.6,26.5+sz,0.9),(7.4,7.9,29+sz,0.85),(7.3,8.4,31+sz,0.75),(7.3,10,32+sz,0.6)], 4, mirror=True)
+    _sweep(v, [(cx,16.5,1+sz,0.9),(cx,16,-1+sz,0.8),(cx,14.5,-2.5+sz,0.75),(cx,12,-3+sz,0.7)], 1)
+    _sweep(v, [(cx,11.5,-3+sz,1.0),(cx,9.5,-3+sz,1.1)], 2)
+    return v
+
+def build_elephant_step():
+    # 코끼리 v7 (지금 게임에 쓰는 것): 참고 이미지처럼 네모 단면 계단식 코 — 얼굴에서 한 칸 앞으로 갈 때마다 한 칸씩
+    # 내려가다가 앞으로 꺾여 네모 기둥으로 서고 꼭대기에 네모 콧구멍. ㄴ자 상아, 꼬리는 build_elephant_round와 같음
+    old = build_elephant(); ow, oh, ol = old.shape; sz = 3
+    v = np.zeros((ow, oh, ol + sz), dtype=int)
+    for x, y, z in zip(*np.nonzero(old)):
+        if z >= 28 or z < 3: continue      # 옛 코·상아·꼬리 + 이마 계단 주름(앞에서 줄이 많아 보여서 뺌)
+        v[x, y, z+sz] = old[x, y, z]
+    W, H, L = v.shape
+    def mbox(x0,x1,y0,y1,z0,z1,c):
+        for x in range(x0, x1+1): v[x, y0:y1+1, z0:z1+1] = c; v[W-1-x, y0:y1+1, z0:z1+1] = c
+    tz = 28 + sz
+    mbox(8,10,9,14,tz,tz,1); mbox(8,10,7,12,tz+1,tz+1,1)          # 코 (2칸 짧게)
+    for k, (y0, y1) in enumerate(((6,11),(5,10),(4,9),(3,8),(3,6)), start=2): mbox(9,10,y0,y1,tz+k,tz+k,1)
+    mbox(9,10,3,10,tz+7,tz+9,1)                 # 위로 선 네모 기둥
+    mbox(10,10,10,10,tz+8,tz+8,0); mbox(10,10,9,9,tz+8,tz+8,2)     # 네모 콧구멍
+    mbox(9,10,3,3,tz+5,tz+5,0); mbox(9,10,3,3,tz+9,tz+9,0)         # 코 아래 다듬기
+    mbox(9,9,3,3,tz+6,tz+8,0); mbox(9,9,4,4,tz+5,tz+5,0); mbox(9,9,4,4,tz+9,tz+9,0)
+    mbox(7,7,8,9,tz,tz+3,4); mbox(7,7,10,11,tz+3,tz+3,4)             # ㄴ자 상아
+    cx = W / 2
+    _sweep(v, [(cx,16.5,1+sz,0.9),(cx,16,-1+sz,0.8),(cx,14.5,-2.5+sz,0.75),(cx,12,-3+sz,0.7)], 1)
+    _sweep(v, [(cx,11.5,-3+sz,1.0),(cx,9.5,-3+sz,1.1)], 2)
+    return v
+
+def build_elephant_cute():
+    # 코끼리 v8 (지금 게임에 쓰는 것): 귀여운 버전 — 큰 네모 머리 + 낮은 몸통 + 짧은 다리(흰 발톱),
+    # 머리 옆으로 크게 펼친 귀(앞면 분홍), 아래 2칸 + 바깥 위 1칸 남색 눈, 계단처럼 내려와 끝이 위로 말린 코 + 콧구멍,
+    # 코 양옆 짧은 흰 상아, 엉덩이에서 내려온 꼬리(끝 진한색). 28×20×32, 좌우 대칭
+    PAL.clear(); PAL.update({1: ("Gray", (0.60, 0.60, 0.62)), 2: ("Dark", (0.45, 0.45, 0.47)),
+        3: ("EarPink", (0.95, 0.74, 0.74)), 4: ("White", (0.97, 0.97, 0.95)), 5: ("Navy", (0.08, 0.12, 0.22))})
+    W, H, L = 28, 20, 32
+    v = np.zeros((W, H, L), dtype=int)
+    def mbox(x0,x1,y0,y1,z0,z1,c):
+        for x in range(x0, x1+1): v[x, y0:y1+1, z0:z1+1] = c; v[W-1-x, y0:y1+1, z0:z1+1] = c
+    def rounded(x0,x1,y0,y1,z0,z1,c):           # 모서리 깎은 상자
+        for x in range(x0, x1+1):
+            for y in range(y0, y1+1):
+                for z in range(z0, z1+1):
+                    if (x in (x0,x1)) + (y in (y0,y1)) + (z in (z0,z1)) < 2: v[x,y,z] = c
+    o = 2
+    for lz in (3, 17):                          # 다리 + 앞쪽 흰 발톱
+        mbox(o+5,o+8,0,4,lz,lz+4,1); mbox(o+5,o+5,0,0,lz+4,lz+4,4); mbox(o+8,o+8,0,0,lz+4,lz+4,4)
+    rounded(o+5,o+18,3,13,1,15,1)               # 몸통
+    rounded(o+4,o+19,4,18,13,24,1)              # 큰 네모 머리
+    mbox(0,6,6,17,16,18,1)                      # 귀
+    for y in (6,17): mbox(0,0,y,y,16,18,0)
+    mbox(0,1,6,6,16,18,0)
+    mbox(1,5,8,15,18,18,3); mbox(1,1,8,8,18,18,1); mbox(1,1,15,15,18,18,1)
+    mbox(o+6,o+8,11,12,24,24,5); mbox(o+6,o+7,13,13,24,24,5)          # 큰 눈 (3×2 + 바깥 위 2칸)
+    for z, (y0, y1) in zip(range(25, 30), ((6,11),(4,9),(2,6),(1,4),(1,3))): mbox(o+10,o+11,y0,y1,z,z,1)   # 코
+    mbox(o+10,o+11,1,6,30,31,1)                 # 위로 선 코끝
+    mbox(o+10,o+10,1,1,28,28,0); mbox(o+10,o+10,1,1,31,31,0)
+    mbox(o+11,o+11,6,6,30,31,0); mbox(o+11,o+11,5,5,30,31,2)          # 콧구멍
+    mbox(o+8,o+9,6,6,25,27,4)                   # 상아
+    mbox(o+11,o+11,8,11,0,0,1); mbox(o+11,o+11,6,7,0,0,2)             # 꼬리
+    return v
+
 def export_obj(v, name, scale):
     W,H,L = v.shape
     cx, cz = W/2, L/2
@@ -447,6 +634,6 @@ if __name__=="__main__":
     name = sys.argv[1] if len(sys.argv) > 1 else "Tiger"     # python voxel_model.py Penguin
     v = {"Tiger": build_tiger, "Penguin": build_penguin,
          "Chicken": build_chicken, "Bull": build_bull, "Owl": build_owl, "Mole": build_mole,
-         "Giraffe": build_giraffe, "GiraffeNeck": build_giraffe_neck, "Whale": build_whale, "Cat": build_cat}[name]()
+         "Giraffe": build_giraffe, "GiraffeNeck": build_giraffe_neck, "Whale": build_whale, "Cat": build_cat, "Elephant": build_elephant_cute}[name]()
     preview(v,"preview.png")
     print("faces", export_obj(v,name,0.055))
