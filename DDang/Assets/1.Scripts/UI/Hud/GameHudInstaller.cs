@@ -22,7 +22,7 @@ namespace UI
         [Header("증강 아이콘 줄")]
         [SerializeField] private AugmentStripView[] augmentStrips;          // 1P, 2P
         [SerializeField] private StoreSettings storeSettings;              // 등급 색
-        [SerializeField] private Sprite debuffIcon;
+        [SerializeField] private Sprite[] debuffIcons;                     // 순서: 이속 감소, 기절 시간 증가, 공격 쿨타임 증가
         [SerializeField] private Color debuffColor = new(0.85f, 0.3f, 0.3f);
 
         private readonly List<IDisposable> presenters = new();
@@ -39,7 +39,7 @@ namespace UI
 
             if (augmentStrips != null && augmentStrips.Length > 0 && PlayerDataManager.Instance != null && storeSettings != null)
                 presenters.Add(new AugmentStripPresenter(PlayerDataManager.Instance, round, storeSettings,
-                                                         augmentStrips, debuffIcon, debuffColor));
+                                                         augmentStrips, debuffIcons, debuffColor));
 
             if (questPanel != null && QuestManager.Instance != null)
                 presenters.Add(new QuestPresenter(QuestManager.Instance, questPanel));

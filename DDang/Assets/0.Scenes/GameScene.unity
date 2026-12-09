@@ -505,7 +505,10 @@ MonoBehaviour:
   - {fileID: 1816570059}
   - {fileID: 1307730285}
   storeSettings: {fileID: 11400000, guid: f1a2b2446a350154698523560520f6ae, type: 2}
-  debuffIcon: {fileID: 0}
+  debuffIcons:
+  - {fileID: 21300000, guid: 6452c38657f94b4e8049da2bbd21d25f, type: 3}
+  - {fileID: 21300000, guid: 109abb282d9c4aa4881311c98eae412b, type: 3}
+  - {fileID: 21300000, guid: 9a6aa015278e4d4c87ba70ac9a6fd261, type: 3}
   debuffColor: {r: 0.85, g: 0.3, b: 0.3, a: 1}
 --- !u!114 &9062338
 MonoBehaviour:

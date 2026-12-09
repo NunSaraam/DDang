@@ -1,4 +1,5 @@
 using DG.Tweening;
+using Stats;
 using Store;
 using TMPro;
 using UnityEngine;
@@ -14,6 +15,7 @@ namespace UI
         [SerializeField] private TextMeshProUGUI titleText;
         [SerializeField] private TextMeshProUGUI hintText;
         [SerializeField] private Color debuffColor = new(0.85f, 0.3f, 0.3f);
+        [SerializeField] private Sprite[] debuffIcons;              // 순서: 이속 감소, 기절 시간 증가, 공격 쿨타임 증가
         [SerializeField] private float openTime = 0.15f;
 
         private CanvasGroup group;
@@ -21,6 +23,12 @@ namespace UI
         public PlayerType Owner => owner;
         public int CardCount => cards.Length;
         public Color DebuffColor => debuffColor;
+
+        public Sprite DebuffIcon(DebuffType type)
+        {
+            int i = (int)type;
+            return debuffIcons != null && i < debuffIcons.Length ? debuffIcons[i] : null;
+        }
 
         private void Awake()
         {

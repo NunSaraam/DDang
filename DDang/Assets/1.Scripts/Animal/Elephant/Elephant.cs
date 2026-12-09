@@ -375,6 +375,7 @@ namespace Animal
             }
             DustRing(transform.position + Vector3.up * 0.5f, 20, 1.3f);
             if (model != null) model.gameObject.SetActive(false);
+            Finish();                                                   // 위 StopAllCoroutines가 수명 타이머도 멈췄으므로 직접 퇴장 (상대 PC에선 무시됨)
         }
 
         // 쿵쿵 걸음: 위치 변화로 걷는지 판단 (방장·상대 모두 같은 그림)

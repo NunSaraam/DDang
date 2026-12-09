@@ -127,7 +127,8 @@ namespace UI
                 view.SetHint("좌우: 선택   공격: 결정");
                 float m = PlayerDataManager.Instance.debuffMultiplier;
                 for (int i = 0; i < view.CardCount && i < Debuffs.Length; i++)
-                    view.ShowCard(i, Debuffs[i].name, string.Format(Debuffs[i].effect, m), "디버프", "무료", view.DebuffColor, null, false);
+                    view.ShowCard(i, Debuffs[i].name, string.Format(Debuffs[i].effect, m), "디버프", "무료", view.DebuffColor,
+                        view.DebuffIcon(Debuffs[i].type), false);
             }
 
             view.SetSelected(selected);

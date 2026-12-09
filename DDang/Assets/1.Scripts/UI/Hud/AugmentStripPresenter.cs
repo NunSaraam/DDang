@@ -14,17 +14,17 @@ namespace UI
         private readonly RoundManager round;
         private readonly StoreSettings settings;
         private readonly AugmentStripView[] views;
-        private readonly Sprite debuffIcon;
+        private readonly Sprite[] debuffIcons;                          // DebuffType 순서
         private readonly Color debuffColor;
 
         public AugmentStripPresenter(PlayerDataManager data, RoundManager round, StoreSettings settings,
-                                     AugmentStripView[] views, Sprite debuffIcon, Color debuffColor)
+                                     AugmentStripView[] views, Sprite[] debuffIcons, Color debuffColor)
         {
             this.data = data;
             this.round = round;
             this.settings = settings;
             this.views = views;
-            this.debuffIcon = debuffIcon;
+            this.debuffIcons = debuffIcons;
             this.debuffColor = debuffColor;
 
             data.LoadoutChanged += OnLoadoutChanged;
@@ -69,8 +69,14 @@ namespace UI
                                                     counts[key], key.tier == AugmentTier.Prism));
 
             if (loadout.ActiveDebuff.HasValue)                                  // 디버프는 항상 맨 끝
-                items.Add(new AugmentStripView.Item(debuffIcon, debuffColor, 1, false));
+                items.Add(new AugmentStripView.Item(DebuffIcon(loadout.ActiveDebuff.Value), debuffColor, 1, false));
             return items;
+        }
+
+        private Sprite DebuffIcon(DebuffType type)
+        {
+            int i = (int)type;
+            return debuffIcons != null && i < debuffIcons.Length ? debuffIcons[i] : null;
         }
     }
 }
