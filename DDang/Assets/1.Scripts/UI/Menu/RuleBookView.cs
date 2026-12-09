@@ -3,10 +3,11 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.Video;
 
 namespace UI
 {
-    // 룰 북 페이지 (보여 주기만): 위쪽 탭 + 본문 글 + 증강 목록 + 동물 도감 격자·상세 카드
+    // 룰 북 페이지 (보여 주기만): 위쪽 탭 + 플레이 영상 + 본문 글 + 증강 목록 + 동물 도감 격자·상세 카드
     public class RuleBookView : MonoBehaviour
     {
         public readonly struct Entry
@@ -39,6 +40,12 @@ namespace UI
         [SerializeField] private Button[] tabButtons;               // 기본 규칙 / 상점·증강 / 동물 도감
         [SerializeField] private Color tabOnColor = Color.white;
         [SerializeField] private Color tabOffColor = new(1f, 1f, 1f, 0.5f);
+
+        [Header("플레이 영상 (탭마다 1개, 비우면 숨김)")]
+        [SerializeField] private GameObject videoFrame;             // 영상 칸 (본문 맨 위, 영상이 없으면 숨김)
+        [SerializeField] private RawImage videoImage;               // 영상이 그려지는 곳
+        [SerializeField] private VideoClip[] tabClips;              // 기본 규칙 / 상점·증강 / 동물 도감
+        [SerializeField] private Vector2Int videoSize = new(1280, 720);
 
         [Header("본문")]
         [SerializeField] private TextMeshProUGUI bodyText;          // 글 (리치 텍스트)
@@ -79,6 +86,68 @@ namespace UI
                 if (tabButtons[i].targetGraphic != null)
                     tabButtons[i].targetGraphic.color = i == index ? tabOnColor : tabOffColor;
             if (scroll != null) scroll.verticalNormalizedPosition = 1f;
+            PlayTabVideo(index);
+        }
+
+        // ── 플레이 영상: VideoPlayer·RenderTexture는 코드에서 만들어 씬 설정 실수를 막음 ──
+        private VideoPlayer video;
+        private RenderTexture videoTexture;
+
+        private bool EnsureVideo()
+        {
+            if (video != null) return true;
+            if (videoFrame == null || videoImage == null) return false;
+
+            videoTexture = new RenderTexture(videoSize.x, videoSize.y, 0);
+            videoTexture.Create();
+            videoImage.texture = videoTexture;
+
+            video = videoImage.gameObject.AddComponent<VideoPlayer>();
+            video.playOnAwake = false;
+            video.isLooping = true;
+            video.audioOutputMode = VideoAudioOutputMode.None;      // 소리 없이
+            video.renderMode = VideoRenderMode.RenderTexture;
+            video.targetTexture = videoTexture;
+            video.aspectRatio = VideoAspectRatio.FitInside;
+            video.timeUpdateMode = VideoTimeUpdateMode.UnscaledGameTime;
+            video.started += _ => videoImage.color = Color.white;   // 첫 장면이 나오기 전엔 빈 화면을 가림
+            return true;
+        }
+
+        private void PlayTabVideo(int index)
+        {
+            VideoClip clip = tabClips != null && index >= 0 && index < tabClips.Length ? tabClips[index] : null;
+            if (clip == null || !EnsureVideo())
+            {
+                if (video != null) video.Stop();
+                if (videoFrame != null) videoFrame.SetActive(false);
+                return;
+            }
+
+            videoFrame.SetActive(true);
+            if (video.clip == clip && video.isPlaying) return;
+            videoImage.color = Color.clear;
+            video.clip = clip;
+            video.Play();
+        }
+
+        private void OnEnable()
+        {
+            if (video != null && video.clip != null && videoFrame.activeSelf) video.Play();   // 다시 열면 이어서 재생
+        }
+
+        private void OnDisable()
+        {
+            if (video != null) video.Stop();
+        }
+
+        private void OnDestroy()
+        {
+            if (videoTexture != null)
+            {
+                videoTexture.Release();
+                Destroy(videoTexture);
+            }
         }
 
         // 글만, 또는 글 + 증강 목록 (도감 격자는 숨김)
